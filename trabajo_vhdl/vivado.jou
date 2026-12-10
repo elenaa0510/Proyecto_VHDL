@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 10 10:33:57 2026
+# Process ID         : 14712
+# Current directory  : C:/Users/silvi/source/repos/Proyecto_VHDL/trabajo_vhdl
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent25724 C:\Users\silvi\source\repos\Proyecto_VHDL\trabajo_vhdl\trabajo_vhdl.xpr
+# Log file           : C:/Users/silvi/source/repos/Proyecto_VHDL/trabajo_vhdl/vivado.log
+# Journal file       : C:/Users/silvi/source/repos/Proyecto_VHDL/trabajo_vhdl\vivado.jou
+# Running On         : Silvia05
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12500H
+# CPU Frequency      : 3110 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 16
+# Host memory        : 16788 MB
+# Swap memory        : 7784 MB
+# Total Virtual      : 24572 MB
+# Available Virtual  : 10165 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/silvi/source/repos/Proyecto_VHDL/trabajo_vhdl/trabajo_vhdl.xpr
