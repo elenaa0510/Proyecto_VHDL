@@ -69,7 +69,10 @@
 #########
 #Journal - files
 #########
-!*.jou
+*.jou
+*.backup.jou
+*.log
+*.str
 #########
 #Reports
 #########
