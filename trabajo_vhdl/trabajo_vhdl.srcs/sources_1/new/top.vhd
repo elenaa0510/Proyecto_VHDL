@@ -10,11 +10,12 @@ entity top is
         SW_G: in std_logic;
         SW_B: in std_logic;
         BTN_UP: in std_logic;
-        BTN_DOWN: in std_logic
+        BTN_DOWN: in std_logic;
+        SEG : out std_logic_vector (6 downto 0)
     );
 end top;
 
-architecture Behavioral of top is
+architecture Structural of top is
 
 -- Componentes a intanciar
 
@@ -29,7 +30,7 @@ component maquina_estados is
         SEL_G   : out std_logic;
         SEL_B   : out std_logic
         );
-    end component;
+end component;
     
 component acondicionador_botones is
     port(
@@ -40,11 +41,19 @@ component acondicionador_botones is
         PULSE_UP: out std_logic;
         PULSE_DOWN: out std_logic
         );
-    end component;
+end component;
+    
+component display_7seg is
+    port (
+        DATO: in std_logic_vector(3 downto 0);
+        SEG : out std_logic_vector (6 downto 0)
+    );
+end component;
     
     --senales internas
     signal sel_r_sig, sel_g_sig, sel_b_sig: std_logic;
     signal pulse_up_sig, pulse_down_sig : std_logic;
+    signal dato_7seg_sig : std_logic_vector(3 downto 0) := (others => '0');
 
 begin
 
@@ -71,5 +80,11 @@ botones: acondicionador_botones
         PULSE_UP => pulse_up_sig,
         PULSE_DOWN => pulse_down_sig
    );
+   
+ display: display_7seg
+    port map (
+        DATO => dato_7seg_sig,
+        SEG => SEG
+    );
 
-end Behavioral;
+end Structural;
