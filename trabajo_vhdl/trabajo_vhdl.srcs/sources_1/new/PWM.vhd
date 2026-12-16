@@ -43,8 +43,7 @@ entity PWM is
 end PWM;
 
 architecture Structural of PWM is
---declaracion de componentes instanciados
-
+--declaracion de componentes instanciados y variables necesarias
 component divisor_de_frecuencia is
     Port(
     CLK :in std_logic;
@@ -54,12 +53,32 @@ component divisor_de_frecuencia is
 end component;
 
 signal ce_sig:std_logic;--señal interna de habilitacion 
+
+component contador_pulsos is
+    Port (
+    CLK :in std_logic;
+    RESET :in std_logic;
+    CE :in std_logic;
+    COUNT_OUT : out std_logic_vector(3 downto 0)
+    );
+end component;
+
+signal contador_sig :std_logic_vector(3 downto 0);
+
+
 begin
     Divisor : divisor_de_frecuencia
         port map(
         CLK => CLK,
         RESET => RESET,
         CE => ce_sig
+    );
+    Contador : contador_pulsos
+        port map(
+        CLK => CLK,
+        RESET => RESET,
+        CE => ce_sig,
+        COUNT_OUT => contador_sig
     );
 
 end Structural;
