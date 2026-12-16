@@ -40,7 +40,7 @@ entity RGB is
     ENABLE :in std_logic;--salida de la mauqina de estados color
     INC :in std_logic;--salida del acondicionador de botones up
     DEC :in std_logic;--salida del acondicionador de botones down
-    COUNT_OUT :out std_logic_vector(3 downto 0)--grado de instensidad del brillo
+    COUNT_OUT :out std_logic_vector(3 downto 0)--grado de instensidad del brillo que se le pasa al pwm
     );
     
 end RGB;

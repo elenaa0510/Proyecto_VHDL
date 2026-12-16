@@ -31,13 +31,35 @@ use IEEE.STD_LOGIC_1164.ALL;
 --library UNISIM;
 --use UNISIM.VComponents.all;
 
+
+--El pwm lo que hace es que el brillo es mas intenso cuanto mas tiempo permanece activo el pwm
 entity PWM is
---  Port ( );
+    Port(
+    CLK : in std_logic;
+    RESET :in std_logic;
+    DUTY_IN :in std_logic_vector(3 downto 0);
+    PWM_OUT :out std_logic
+    );
 end PWM;
 
-architecture Behavioral of PWM is
+architecture Structural of PWM is
+--declaracion de componentes instanciados
 
+component divisor_de_frecuencia is
+    Port(
+    CLK :in std_logic;
+    RESET :in std_logic;
+    CE : out std_logic
+    );
+end component;
+
+signal ce_sig:std_logic;--señal interna de habilitacion 
 begin
+    Divisor : divisor_de_frecuencia
+        port map(
+        CLK => CLK,
+        RESET => RESET,
+        CE => ce_sig
+    );
 
-
-end Behavioral;
+end Structural;
