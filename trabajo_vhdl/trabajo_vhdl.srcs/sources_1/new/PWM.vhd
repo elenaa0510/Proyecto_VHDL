@@ -65,6 +65,16 @@ end component;
 
 signal contador_sig :std_logic_vector(3 downto 0);
 
+component comparador_intensidad is
+    Port (
+        RESET     : in std_logic;
+        PWM_COUNT : in std_logic_vector(3 downto 0);
+        DUTY_IN   : in std_logic_vector(3 downto 0);
+        PWM_OUT   : out std_logic
+    );
+    end component;
+    
+    
 
 begin
     Divisor : divisor_de_frecuencia
@@ -80,5 +90,13 @@ begin
         CE => ce_sig,
         COUNT_OUT => contador_sig
     );
+    Comparador : comparador_intensidad
+    port map (
+        RESET     => RESET,
+        PWM_COUNT => contador_sig,
+        DUTY_IN   => DUTY_IN,
+        PWM_OUT   => PWM_OUT
+    );
+    
 
 end Structural;
