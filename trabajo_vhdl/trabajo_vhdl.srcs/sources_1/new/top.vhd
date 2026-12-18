@@ -12,8 +12,7 @@ entity top is
         BTN_UP: in std_logic;
         BTN_DOWN: in std_logic;
         SEG : out std_logic_vector (6 downto 0);
-        
-        --SALIDAS DEL PWM DE SOFIA
+        AN: out std_logic_vector(7 downto 0);
         LED16_red : out std_logic;
         LED16_green : out std_logic;
         LED16_blue : out std_logic
@@ -50,10 +49,16 @@ end component;
     
 component display_7seg is
     port (
-        DATO: in std_logic_vector(3 downto 0);
-        SEG : out std_logic_vector (6 downto 0)
+        CLK      : in  std_logic;
+            RESET    : in  std_logic;
+            BRILLO_R : in  std_logic_vector(3 downto 0);
+            BRILLO_G : in  std_logic_vector(3 downto 0);
+            BRILLO_B : in  std_logic_vector(3 downto 0);
+            AN       : out std_logic_vector(7 downto 0);
+            SEG      : out std_logic_vector(6 downto 0)
     );
 end component;
+
 component RGB is
     port (
         CLK       : in std_logic;
@@ -109,8 +114,13 @@ botones: acondicionador_botones
    
  display: display_7seg
     port map (
-        DATO => dato_7seg_sig,
-        SEG => SEG
+        CLK=> CLK,
+        RESET=> RESET,
+        BRILLO_R => intensidad_red_sig,
+        BRILLO_G => intensidad_green_sig,
+        BRILLO_B => intensidad_blue_sig,
+        AN=> AN,
+        SEG=> SEG
     );
 
  led_red: RGB 
@@ -127,7 +137,7 @@ botones: acondicionador_botones
     port map (
         CLK       => CLK,
         RESET     => RESET,
-        ENABLE    => sel_r_sig,
+        ENABLE    => sel_g_sig,
         INC       => pulse_up_sig,
         DEC       => pulse_down_sig,
         COUNT_OUT => intensidad_green_sig
@@ -137,7 +147,7 @@ botones: acondicionador_botones
     port map (
         CLK       => CLK,
         RESET     => RESET,
-        ENABLE    => sel_r_sig,
+        ENABLE    => sel_b_sig,
         INC       => pulse_up_sig,
         DEC       => pulse_down_sig,
         COUNT_OUT => intensidad_blue_sig
