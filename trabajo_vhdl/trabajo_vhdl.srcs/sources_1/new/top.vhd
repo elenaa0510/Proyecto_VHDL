@@ -55,7 +55,7 @@ component display_7seg is
             BRILLO_G : in  std_logic_vector(3 downto 0);
             BRILLO_B : in  std_logic_vector(3 downto 0);
             AN       : out std_logic_vector(7 downto 0);
-            SEG      : out std_logic_vector(6 downto 0)
+            SEGMENTO      : out std_logic_vector(6 downto 0)
     );
 end component;
 
@@ -120,7 +120,7 @@ botones: acondicionador_botones
         BRILLO_G => intensidad_green_sig,
         BRILLO_B => intensidad_blue_sig,
         AN=> AN,
-        SEG=> SEG
+        SEGMENTO=> SEG
     );
 
  led_red: RGB 
