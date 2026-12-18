@@ -15,7 +15,10 @@ entity top is
         AN: out std_logic_vector(7 downto 0);
         LED16_red : out std_logic;
         LED16_green : out std_logic;
-        LED16_blue : out std_logic
+        LED16_blue : out std_logic;
+        LED17_red : out std_logic;
+        LED17_green : out std_logic;
+        LED17_blue : out std_logic        
     );
 end top;
 
@@ -181,6 +184,9 @@ botones: acondicionador_botones
    LED16_red <= pwm_red_sig;
    LED16_green <= pwm_green_sig;
    LED16_blue <= pwm_blue_sig;
-      
+   --asignacion para el led complementario
+   LED17_red <= pwm_red_sig;
+   LED17_green <= pwm_green_sig;
+   LED17_blue <= pwm_blue_sig;   
       
 end Structural;
