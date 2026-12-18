@@ -8,18 +8,25 @@ ENTITY decoder IS
         led  : OUT std_logic_vector(6 DOWNTO 0) 
     ); 
 END ENTITY decoder; 
+
 ARCHITECTURE dataflow OF decoder IS 
 BEGIN 
-    WITH code SELECT 
-        led <=  "0000001" WHEN "0000", 
-                "1001111" WHEN "0001", 
-                "0010010" WHEN "0010", 
-                "0000110" WHEN "0011", 
-                "1001100" WHEN "0100", 
-                "0100100" WHEN "0101", 
-                "0100000" WHEN "0110", 
-                "0001111" WHEN "0111", 
-                "0000000" WHEN "1000", 
-                "0000100" WHEN "1001", 
-                "1111110" WHEN others; 
+ WITH code SELECT 
+    led <= "0000001" when "0000", -- 0
+           "1001111" when "0001", -- 1
+           "0010010" when "0010", -- 2
+           "0000110" when "0011", -- 3
+           "1001100" when "0100", -- 4
+           "0100100" when "0101", -- 5
+           "0100000" when "0110", -- 6
+           "0001111" when "0111", -- 7
+           "0000000" when "1000", -- 8
+           "0000100" when "1001", -- 9
+           "0001000" when "1010", -- A
+           "1100000" when "1011", -- b
+           "0110001" when "1100", -- C
+           "1000010" when "1101", -- d
+           "0110000" when "1110", -- E
+           "0111000" when "1111", -- F
+           "1111111" when others; -- Apagado
 END ARCHITECTURE dataflow; 
