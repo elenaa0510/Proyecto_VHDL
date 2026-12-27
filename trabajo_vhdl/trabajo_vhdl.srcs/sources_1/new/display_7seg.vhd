@@ -19,6 +19,14 @@ end display_7seg;
 
 architecture Behavioral of display_7seg is
 
+component refresh_display is
+    port (
+        CLK : in std_logic;
+        RESET : in std_logic;
+        DIGIT_SEL : out integer range 0 to 2
+    );
+end component;
+
 component decoder is
     port (
         code: in std_logic_vector (3 downto 0); --recibe nuemro de cuenta
@@ -29,31 +37,15 @@ end component;
 -- senale internas
 signal digit_sel: integer range 0 to 2 := 0;
 signal dato_actual: std_logic_vector(3 downto 0) := (others => '0');
-constant Refresh: integer:= 100000;
-signal refresh_sig: integer range 0 to Refresh-1:=0;
 
 begin
 
--- TEMPORIZADO PARA ALTERNAR ENTRE LOS 3 DISPLAYS
-process(CLK, RESET)
-    begin
-        if RESET = '0' then
-            refresh_sig <= 0;
-            digit_sel   <= 0;
-        elsif rising_edge(CLK) then
-            if refresh_sig = Refresh - 1 then
-                refresh_sig <= 0;
-                if digit_sel = 2 then
-                    digit_sel <= 0;
-                else
-                    digit_sel <= digit_sel + 1;
-                end if;
-            else
-                refresh_sig <= refresh_sig + 1;
-            end if;
-        end if;
-    end process; 
-
+refresh : refresh_display
+    port map (
+        CLK => CLK,
+        RESET => RESET,
+        DIGIT_SEL => digit_sel
+    );
 
 -- ANODOCOMUN PARA ELEGIR LOS COLORES
 process(digit_sel, BRILLO_R, BRILLO_G, BRILLO_B)
