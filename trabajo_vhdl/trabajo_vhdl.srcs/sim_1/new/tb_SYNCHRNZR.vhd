@@ -144,8 +144,22 @@ begin
               report "TEST 05 FAIL: La salida sigue a cero tras el tercer flanco"
               severity error;
         end if;
- 
         
+--TEST 06: Salida mantenida a nivel alto
+--se comprueba que en los siguientes flancos, la salida sigue a 1 si la entrada sigue a 1.
+        
+        wait until rising_edge(CLK);--flanco 4 ascendente
+        wait for 1 ns;--esperamos
+        --la entrada esta a 1, porque en el test 2 se dejo asi 
+        if SYNC_OUT = '1' then--si la salida es 1
+           report "TEST 06 OK: La salida se mantiene a 1"
+                severity note;
+        else
+          assert false
+              report "TEST 06 FAIL: La salida no se ha mantenido a 1"
+              severity error;
+        end if;
+
         
         
         
