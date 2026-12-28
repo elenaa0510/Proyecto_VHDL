@@ -159,6 +159,22 @@ begin
               report "TEST 06 FAIL: La salida no se ha mantenido a 1"
               severity error;
         end if;
+        
+--TEST 07: Entrada de 1 a 0
+--al cambiar nuevamente la entrada de 1 a 0, la salida no cambia inmediatamente
+        
+        wait until rising_edge(CLK);--siguiente flanco ascendente 
+        ASYNC_IN <= '1';--cambiamos la entrada a 1
+        wait for 1 ns;--esperamos
+      
+        if SYNC_OUT = '1' then--si la salida es 1
+           report "TEST 07 OK: La salida no cambia inmediatamente"
+                severity note;
+        else
+          assert false
+              report "TEST 07 FAIL: La salida cambia inmediatamente"
+              severity error;
+        end if;
 
         
         
