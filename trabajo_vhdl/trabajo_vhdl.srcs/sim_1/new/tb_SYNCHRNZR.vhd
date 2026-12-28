@@ -236,7 +236,61 @@ begin
               severity error;
         end if;
         
-        
+--TEST 12: Cambios consecutivos a la entrada        
+--se inroudce una secuencia de entrada 010 y se comprueba que cada 3 flancos aparece en la salida dicha entrada
+       
+        -- Primer cambio: 0 a 1
+        wait until falling_edge(CLK);--falling_edge pq cambiamos en el flanco descendente y miramos luego en el ascendente
+        ASYNC_IN <= '1';
+        -- Segundo cambio: 1 a 0
+        wait until falling_edge(CLK);
+        ASYNC_IN <= '0';
+        -- Tercer cambio: 0 a 1
+        wait until falling_edge(CLK);
+        ASYNC_IN <= '1';
+
+    --en el primer flanco ascendente
+        wait until rising_edge(CLK);
+        wait for 1 ns;--esperamos
+
+        assert SYNC_OUT = '0'--comprobamos is la salida es 0
+            report "TEST 12 FAIL: Valor incorrecto en primera propagacion"
+            severity error;
+    --en el segundo flanco ascendente
+        wait until rising_edge(CLK);
+        wait for 1 ns;--esperamos
+
+        assert SYNC_OUT = '0'--comprobamos is la salida es 0
+            report "TEST 12 FAIL: Valor incorrecto en segunda propagacion"
+            severity error;
+    --en el tercer flanco ascendente
+        wait until rising_edge(CLK);
+        wait for 1 ns;--esperamos
+
+        assert SYNC_OUT = '1'--comprobamos si la salida es 1
+            report "TEST 12 FAIL: No se ha propagado el primer valor alto"
+            severity error;
+     --en el cuarto flanco ascendente
+        wait until rising_edge(CLK);
+        wait for 1 ns;--esperamos
+
+        assert SYNC_OUT = '0'--comprobamos si la salida es 0
+            report "TEST 12 FAIL: No se ha propagado el valor bajo"
+            severity error;
+      --en el quinto flanco ascendente
+        wait until rising_edge(CLK);
+        wait for 1 ns;--esperamos
+
+        assert SYNC_OUT = '1'--comprobamos si la salida es 1
+            report "TEST 12 FAIL: No se ha propagado el ultimo valor alto"
+            severity error;
+    
+    report "TEST 12 OK: Cambios consecutivos propagados correctamente"
+    severity note;
+    
+    
+    
+    
         wait;
    end process;
 
