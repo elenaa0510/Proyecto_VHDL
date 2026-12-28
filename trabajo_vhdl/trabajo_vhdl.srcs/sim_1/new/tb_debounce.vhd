@@ -48,24 +48,48 @@ begin
         RESET <= '0';--activamos el reset a nivel bajo 
         wait for 1 ns;
         
-        assert BOTON_SALIDA = '0'--comprobamos la salida a 0 
-        report "TEST 01 FAIL: La salida no se pone a cero con RESET"
-        severity error;
-
-        report "TEST 01 OK: El reset pone la salida a cero"
-        severity note;
-
-    -- Desactivamos el reset para continuar con los siguientes tests
+        if BOTON_SALIDA = '0' then
+              report "TEST 01 OK: El reset pone la salida a cero"
+              severity note;
+        else 
+              assert false
+              report "TEST 01 FAIL: La salida no se pone a cero con RESET"
+              severity error;
+        end if;
+     -- Desactivamos el reset para continuar con los siguientes tests
            RESET <= '1';
            BOTON_ENTRADA <= '0';
            wait until rising_edge(CLK);
            wait for 1 ns;
 
+--TEST 02: Entrada estable a 0
+--se comprueba que cuando el boton de entrada no se pulsa, la salida permanece a 0
 
-       
+            BOTON_ENTRADA<= '0';--ponemos la entrada a 0
+            wait until rising_edge(CLK);--esperamos varios ciclos de reloj 
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+            wait for 1ns;
+            
+            if BOTON_SALIDA= '0' then
+                report "TEST 02 OK: La salida se mantiene a 0 si no se pulsa entrada"
+                severity note;
+            else
+                assert false
+                report "TEST 02 FAIL: La salida no se mantiene a 0 cuando no se pulsa entrada"
+                severity error;
+            end if;
+            
+
+
+
+
+
+
+
 
         wait;
 
-    end process;
+   end process;
 
 end Behavioral;
