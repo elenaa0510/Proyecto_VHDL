@@ -131,7 +131,7 @@ begin
         end if;
  
 --TEST 05: Tercer flanco ascendente
---se debe comprobar que ante este tercer flanco tampoco se pone a 1 la salida. 
+--se debe comprobar que ante este tercer flanco se pone a 1 la salida. 
         
         wait until rising_edge(CLK);--flanco 3 ascendente
         wait for 1 ns;--esperamos
@@ -164,7 +164,7 @@ begin
 --al cambiar nuevamente la entrada de 1 a 0, la salida no cambia inmediatamente
         
         wait until rising_edge(CLK);--siguiente flanco ascendente 
-        ASYNC_IN <= '1';--cambiamos la entrada a 1
+        ASYNC_IN <= '0';--cambiamos la entrada a 0
         wait for 1 ns;--esperamos
       
         if SYNC_OUT = '1' then--si la salida es 1
@@ -206,6 +206,20 @@ begin
               severity error;
         end if;
         
+--TEST 10: Tercer flanco ascendente
+--se debe comprobar que ante este tercer flanco se pone a 0 la salida. 
+        
+        wait until rising_edge(CLK);--flanco 3 ascendente
+        wait for 1 ns;--esperamos
+        --la entrada esta a 0, porque en el test 7 se dejo asi 
+        if SYNC_OUT = '0' then--si la salida es 0
+           report "TEST 10 OK: La salida ha cambiado tras el tercer flanco"
+                severity note;
+        else
+          assert false
+              report "TEST 10 FAIL: La salida sigue a 1 tras el tercer flanco"
+              severity error;
+        end if;
         
         wait;
    end process;
