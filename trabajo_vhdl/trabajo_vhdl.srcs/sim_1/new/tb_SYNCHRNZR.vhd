@@ -115,7 +115,20 @@ begin
               report "TEST 03 FAIL: La salida ha cambiado tras el primer flanco"
               severity error;
         end if;
+--TEST 04: Segundo flanco ascendente
+--se debe comprobar que ante este segundo flanco tampoco se pone a 1 la salida. 
         
+        wait until rising_edge(CLK);--flanco 2 ascendente
+        wait for 1 ns;--esperamos
+        --la entrada esta a 1, porque en el test 2 se dejo asi 
+        if SYNC_OUT = '0' then--si la salida es 0
+           report "TEST 04 OK: La salida sigue a cero tras el segundo flanco"
+                severity note;
+        else
+          assert false
+              report "TEST 04 FAIL: La salida ha cambiado tras el segundo flanco"
+              severity error;
+        end if;
  
         
         
