@@ -69,6 +69,7 @@ begin
     begin
 
 -- TEST 01: Entrada estable a cero
+--si la entrada permanece a 0, la salida se estabiliza a 0
 
         ASYNC_IN <= '0'; --entrada de 0
         --esperamos 3 flancos ascendentes en el reloj 
@@ -85,8 +86,28 @@ begin
              report "TEST 01 FAIL: La salida no se estabiliza a cero"
                 severity error;
         end if;
-        wait;
+-- TEST 02: Entrada de 0 a 1
+--si la entrada cambia la salida no se modifica instantanemente, necesita 3 flancos  
+       
+        wait until falling_edge(CLK);--cuando hay flanco descendente
+        ASYNC_IN <= '1';--cambiamos la entrada a 1
+        wait for 1 ns;--esperamos
 
-    end process;
+        if SYNC_OUT = '0' then--si la salida es 0
+            report "TEST 02 OK: La salida no cambia inmediatamente"
+                severity note;
+        else
+            assert false
+                report "TEST 02 FAIL: La salida ha cambiado inmediatamente"
+                severity error;
+        end if;
+        
+        
+        
+        
+        
+        
+        wait;
+   end process;
 
 end Behavioral;
