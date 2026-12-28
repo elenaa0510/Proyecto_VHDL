@@ -221,6 +221,22 @@ begin
               severity error;
         end if;
         
+--TEST 11: Salida mantenida a nivel bajo
+--se comprueba que en los siguientes flancos, la salida sigue a 1 si la entrada sigue a 1.
+        
+        wait until rising_edge(CLK);--flanco 4 ascendente
+        wait for 1 ns;--esperamos
+        --la entrada esta a 0, porque en el test 7 se dejo asi 
+        if SYNC_OUT = '0' then--si la salida es 0-nivel bajo
+           report "TEST 11 OK: La salida se mantiene a 0"
+                severity note;
+        else
+          assert false
+              report "TEST 11 FAIL: La salida no se ha mantenido a 0"
+              severity error;
+        end if;
+        
+        
         wait;
    end process;
 
