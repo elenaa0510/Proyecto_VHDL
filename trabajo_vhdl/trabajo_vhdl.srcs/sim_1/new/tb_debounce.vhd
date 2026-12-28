@@ -248,6 +248,43 @@ begin
             severity error;
         end if;
         
+--TEST 08: Mantener salida a nivel alto
+--se inicializa la salida a 1, y tras muchos ciclos de reloj debe seguir a 1 sin que la entrada varie
+        RESET <= '0';
+        BOTON_ENTRADA <= '1';
+        wait for 1 ns;
+        
+        wait until falling_edge(CLK);
+        RESET <= '1';
+
+        for i in 1 to 1000005 loop--espera del tiempo suficiente para actualizar 
+            wait until rising_edge(CLK);
+        end loop;
+        wait for 1 ns;
+
+        if BOTON_SALIDA = '1' then--si la salida esta a 1
+            report "PREPARACION OK: La salida esta a uno"
+            severity note;
+        else
+            assert false
+            report "PREPARACION FAIL: La salida no llega a uno"
+            severity error;
+        end if;
+
+    --espera de muchos ciclos de reloj 
+        for i in 1 to 6790 loop
+            wait until rising_edge(CLK);
+        end loop;
+        wait for 1 ns;
+        
+        if BOTON_SALIDA = '1' then--si la salida esta a 1
+            report "TEST 08 OK: La salida se ha mantenido a nivel alto"
+            severity note;
+        else
+            assert false
+            report "TEST 08 FAIL: La salida no se ha mantenido a nivel alto"
+            severity error;
+        end if;
         
         
         
