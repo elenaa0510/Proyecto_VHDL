@@ -125,6 +125,25 @@ begin
             severity error;
         end if;
 
+--TEST 05: Salida cambia cuando tiempo suficiente
+--aqui se verifica que cuando el tiempo suficiente ha pasado la salida si que se actualiza
+
+        --la entrada y el reset siguen a 1 del test anterior
+        
+        for i in 1 to 1000000 loop--vamos a esperar 1000000 ciclos de reloj (justo despues de que se cumplan)
+            wait until rising_edge(CLK);
+        end loop;
+        
+        wait for 1 ns;
+
+        if BOTON_SALIDA = '1' then --si la salida es 1
+            report "TEST 05 OK: La salida cambia a 1 al alcanzar MAX_COUNT"
+            severity note;
+        else
+            assert false
+            report "TEST 05 FAIL: La salida no ha cambiado tras alcanzar MAX_COUNT"
+            severity error;
+        end if;
 
 
 
