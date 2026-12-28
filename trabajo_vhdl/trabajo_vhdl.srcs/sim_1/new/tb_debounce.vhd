@@ -109,8 +109,7 @@ begin
 --TEST 04: Salida sin actualizar si tiempo insuficiente
 --este test va a verificar que si el tiempo para hacer los 1000000 ciclos de reloj, la salida no se va a actualizar
         --la entrada y el reset siguen a 1 del test anterior
-        -- TEST 04: Tiempo insuficiente
-
+        
         for i in 1 to 999999 loop--vamos a esperar 999999 ciclos de reloj (justo antes de que se cumplan)
             wait until rising_edge(CLK);
         end loop;
