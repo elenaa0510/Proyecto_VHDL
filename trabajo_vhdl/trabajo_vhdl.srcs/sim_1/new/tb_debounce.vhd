@@ -286,12 +286,39 @@ begin
             severity error;
         end if;
         
+--TEST 09: Reset en funcionamiento
+--se va a comporbar que en medio de un funcionamiento, si se activa el reset funcionara
+
+        --partimos del TEST 08 donde la entrada y salida estan a 1
+        RESET<='1';--aqui el reset no afectara a la salida
+        wait for 1 ns;
+        
+        if BOTON_SALIDA = '1' then--si la salida esta a 1
+            report "TEST 09 OK: El reset no se ha activado sin pedirselo"
+            severity note;
+        else
+            assert false
+            report "TEST 09 FAIL: El reset se ha activado sin pedirselo"
+            severity error;
+        end if;
+        
+        RESET<='0';
+        wait for 1 ns;
+        
+        if BOTON_SALIDA = '0' then--si la salida esta a 0
+            report "TEST 09 OK: El reset se ha activado pidiendoselo"
+            severity note;
+        else
+            assert false
+            report "TEST 09 FAIL: El reset no se ha activado pidiendoselo"
+            severity error;
+        end if;
+        
+        
         
         
         
         
         wait;
-
    end process;
-
 end Behavioral;
