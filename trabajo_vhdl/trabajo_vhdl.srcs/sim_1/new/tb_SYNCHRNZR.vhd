@@ -288,9 +288,52 @@ begin
     report "TEST 12 OK: Cambios consecutivos propagados correctamente"
     severity note;
     
+--TEST 13: Pulso corto entre flancos de reloj
+--este test sirve para ver si cuando hay un pulos muy corto entre flancos ascendentes, el sincronizador lo pilla o no, deberia salir que lo ignora
     
-    
-    
+    --primero vamos a estabilizar la salida a 0
+        wait until falling_edge(CLK);
+        ASYNC_IN <= '0';
+        wait for 1 ns;
+        wait until rising_edge(CLK);
+        wait until rising_edge(CLK);
+        wait until rising_edge(CLK);
+       --aqui ya la salida es 0. 
+            assert SYNC_OUT = '0'
+            report "TEST 13 FAIL: La salida no esta a cero inicialmente"
+            severity error;
+            
+     --pulso corto
+         wait until falling_edge(CLK);
+        ASYNC_IN <= '1';
+        wait for 2 ns;
+        ASYNC_IN <='0';
+        
+     --comprobaciones
+        wait until rising_edge(CLK);--primer flanco
+        wait for 1 ns;
+        assert SYNC_OUT = '0'--comprobamos si la salida es 0
+            report "TEST 13 FAIL: Ha capturado el pulso corto en flanco 1"
+            severity error;
+            
+        wait until rising_edge(CLK);--segundo flanco
+        wait for 1 ns;
+        assert SYNC_OUT = '0'--comprobamos si la salida es 0
+            report "TEST 13 FAIL: Ha capturado el pulso corto en flanco 2"
+            severity error;
+            
+        wait until rising_edge(CLK);--tercer flanco
+        wait for 1 ns;
+        assert SYNC_OUT = '0'--comprobamos si la salida es 0
+            report "TEST 13 FAIL: Ha capturado el pulso corto en flanco 3"
+            severity error;
+            
+        report "TEST 13 OK: El pulso corto no ha sido capturado"
+        severity note;
+            
+            
+            
+            
         wait;
    end process;
 
