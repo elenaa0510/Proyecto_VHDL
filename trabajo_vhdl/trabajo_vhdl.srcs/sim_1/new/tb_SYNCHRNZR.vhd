@@ -176,7 +176,20 @@ begin
               severity error;
         end if;
 
+--TEST 08: Primer flanco ascendente con entrada 0
+--se debe comprobar que ante el primer flanco ascendente, con entarda a 1, la salida sigue siendo 0
         
+        wait until rising_edge(CLK);--flanco 1 ascendente
+        wait for 1 ns;--esperamos
+        --la entrada esta a 0, porque en el test 7 se dejo asi 
+        if SYNC_OUT = '1' then--si la salida es 1
+           report "TEST 08 OK: La salida sigue a uno tras el primer flanco"
+                severity note;
+        else
+          assert false
+              report "TEST 08 FAIL: La salida ha cambiado tras el primer flanco"
+              severity error;
+        end if;
         
         
         wait;
