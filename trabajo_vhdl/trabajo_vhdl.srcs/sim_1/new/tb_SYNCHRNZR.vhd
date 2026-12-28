@@ -331,8 +331,52 @@ begin
         report "TEST 13 OK: El pulso corto no ha sido capturado"
         severity note;
             
+--TEST 14: Sin variacion en la salida en flancos descendentes
+--como en el codigo original solo se actualiza la salida en flancos ascendentes, se comprueba que en los descendentes no hace nada 
             
+            --entrada a 0 y salida estabilizada a 0
+             wait until falling_edge(CLK);
+             ASYNC_IN <= '0';
+             wait for 1 ns;
+             wait until rising_edge(CLK);
+             wait until rising_edge(CLK);
+             wait until rising_edge(CLK);
+             --aqui ya la salida es 0. 
+                assert SYNC_OUT = '0'
+                report "TEST 14 FAIL: La salida no esta a cero inicialmente"
+                severity error;
+           
+            --entrada a 1 en flanco descendente
+            wait until falling_edge(CLK);
+            ASYNC_IN <= '1';
             
+            wait until rising_edge(CLK);--PRIMER FLANCO ASCENDENTE
+            wait for 1 ns;
+            assert SYNC_OUT = '0'--comprobamos la salida a 0 
+              report "TEST 14 FAIL: Valor incorrecto tras primer flanco"
+              severity error;
+              
+            wait until rising_edge(CLK);--SEGUNDO FLANCO ASCENDENTE
+            wait for 1 ns;
+            assert SYNC_OUT = '0'--comprobamos la salida a 0 
+              report "TEST 14 FAIL: Valor incorrecto tras primer flanco"
+              severity error;
+            
+            --CONFIRMACION CLAVE
+            wait until falling_edge(CLK);--FLANCO DESCENDENTE
+            wait for 1 ns;
+            assert SYNC_OUT = '0'--comprobamos la salida a 0
+              report "TEST 14 FAIL: La salida ha cambiado en flanco descendente"
+              severity error;
+            
+            wait until rising_edge(CLK);--TERCER FLANCO ASCENDENTE
+            wait for 1 ns;
+            assert SYNC_OUT = '1'
+               report "TEST 14 FAIL: La salida no se actualiza en flanco ascendente"
+               severity error;
+            
+            report "TEST 14 OK: La salida solo se actualiza en flancos ascendentes"
+            severity note;
             
         wait;
    end process;
