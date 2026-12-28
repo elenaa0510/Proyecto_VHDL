@@ -145,10 +145,64 @@ begin
             severity error;
         end if;
 
+--TEST 06: Comprobacion de los rebotes
+--cuando la entrada este variando de 0 a 1 y viceversa muy rapido la salida no cambia, inicialmente salida a 0
+       
+       --primero inicializamos la salida a 0 con el reset 
+        BOTON_ENTRADA <= '0';
+        RESET <= '0';
+        wait for 1 ns;
+        RESET <= '1';
+            
+        if BOTON_SALIDA = '0' then
+            report "TEST 06 OK: La salida esta inicializada a cero"
+            severity note;
+        else
+            assert false
+            report "TEST 06 FAIL: La salida no se inicializa a cero"
+            severity error;
+        end if;
 
-
-
-
+        --simulacion de los rebotes del boton entrada
+        wait until falling_edge(CLK);
+        BOTON_ENTRADA<='1';
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+        wait until falling_edge(CLK);
+        BOTON_ENTRADA<='0';
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+        wait until falling_edge(CLK);
+        BOTON_ENTRADA<='1';
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+        wait until falling_edge(CLK);
+        BOTON_ENTRADA<='0';
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+        wait until falling_edge(CLK);
+        BOTON_ENTRADA<='1';
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+            wait until rising_edge(CLK);
+        wait until falling_edge(CLK);
+        BOTON_ENTRADA<='0';
+        
+         if BOTON_SALIDA='0'then 
+            report "TEST 06 OK: la salida no cambia durante los rebotes"
+            severity note;
+        else
+            assert false
+            report "TEST 06 FAIL: la salida cambia durante los rebotes"
+            severity error;
+        end if;
+        
+        
+        
+        
+        
+        
         wait;
 
    end process;
