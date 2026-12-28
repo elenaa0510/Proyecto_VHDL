@@ -198,6 +198,56 @@ begin
             severity error;
         end if;
         
+--TEST 07: Cambio de 1 a 0 a la entrada
+--nos aseguramos que la salida esta a 1 y cambiamos la entrada a 0
+
+        --inicializamos a 1 la salida
+        RESET <= '0';
+        BOTON_ENTRADA <= '1';
+        wait for 1 ns;
+        
+        wait until falling_edge(CLK);
+        RESET <= '1';
+
+        for i in 1 to 1000005 loop--espera del tiempo suficiente para actualizar 
+            wait until rising_edge(CLK);
+        end loop;
+        wait for 1 ns;
+
+        if BOTON_SALIDA = '1' then--si la salida esta a 1
+            report "PREPARACION OK: La salida esta a uno"
+            severity note;
+        else
+            assert false
+            report "PREPARACION FAIL: La salida no llega a uno"
+            severity error;
+        end if;
+        
+        BOTON_ENTRADA <= '0';--ponemos entrada a 1
+        for i in 1 to 1000001  loop--tiempo insuficiente
+            wait until rising_edge(CLK);
+        end loop;
+        
+        if BOTON_SALIDA = '1' then--si la salida esta a 1
+            report "TEST 07 OK: La salida no se ha actualizado en tiempo insuficiente"
+            severity note;
+        else
+            assert false
+            report "TEST 07 FAIL: La salida se actualizo en tiempo insuficiente"
+            severity error;
+        end if;
+        
+        wait until rising_edge(CLK);--esperamos al ciclo de reloj que logra el tiempo suficiente
+        wait for 1 ns;
+         if BOTON_SALIDA = '0' then--si la salida esta a 1
+            report "TEST 07 OK: La salida se ha actualizado en tiempo suficiente"
+            severity note;
+        else
+            assert false
+            report "TEST 07 FAIL: La salida no se actualizo en tiempo suficiente"
+            severity error;
+        end if;
+        
         
         
         
