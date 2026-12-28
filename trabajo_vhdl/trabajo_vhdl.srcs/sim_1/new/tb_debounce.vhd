@@ -79,7 +79,32 @@ begin
                 report "TEST 02 FAIL: La salida no se mantiene a 0 cuando no se pulsa entrada"
                 severity error;
             end if;
-            
+          
+--TEST 03: Verificacion de salida inmediata ante entrada de 0 a 1
+--se debe comprobar que cuando la entrada pasa de 0 a 1, la salida no cambia ya que no ha pasado el tiempo suficiente
+
+        BOTON_ENTRADA <= '1';
+        wait for 1 ns;
+  
+        if BOTON_SALIDA = '0' then
+            report "TEST 03 OK: La salida no cambia inmediatamente"
+            severity note;
+         else
+            assert false
+            report "TEST 03 FAIL: La salida cambió inmediatamente"
+            severity error;
+         end if;
+         
+         wait until rising_edge(CLK);
+         
+         if BOTON_SALIDA = '0' then
+            report "TEST 03 OK: La salida no cambia tras 1 solo ciclo de reloj"
+            severity note;
+         else
+            assert false
+            report "TEST 03 FAIL: La salida cambió en 1 solo ciclo de reloj"
+            severity error;
+         end if;
 
 
 
