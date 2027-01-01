@@ -86,6 +86,33 @@ begin
             report "ERROR en digito 9: salida inesperada" severity error;
             
         report "OK: Prueba de digitos completada" severity note;
+        
+        --Prueba de letras en hexadecimal A-F
+        code <= "1010"; wait for 10 ns;
+        assert (led = "0001000")
+            report "ERROR en digito A: salida inesperada" severity error;
+
+        code <= "1011"; wait for 10 ns;
+        assert (led = "1100000")
+            report "ERROR en digito b: salida inesperada" severity error;
+
+        code <= "1100"; wait for 10 ns;
+        assert (led = "0110001")
+            report "ERROR en digito C: salida inesperada" severity error;
+
+        code <= "1101"; wait for 10 ns;
+        assert (led = "1000010")
+            report "ERROR en digito d: salida inesperada" severity error;
+
+        code <= "1110"; wait for 10 ns;
+        assert (led = "0110000")
+            report "ERROR en digito E: salida inesperada" severity error;
+
+        code <= "1111"; wait for 10 ns;
+        assert (led = "0111000")
+            report "ERROR en digito F: salida inesperada" severity error;
+
+        report "FIN: Todos los tests de decoder (0-F) pasados correctamente" severity note;
         wait;
     end process;
 end Behavioral;
