@@ -23,7 +23,7 @@ process(CLK, RESET)
     begin
         if RESET = '0' then
             refresh_sig <= 0;
-            digit_sel   <= 0;
+            digit_sig   <= 0;
         elsif rising_edge(CLK) then
             if refresh_sig = REFRESH_MAX - 1 then
                 refresh_sig <= 0;
