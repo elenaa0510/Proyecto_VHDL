@@ -40,7 +40,7 @@ signal dato_actual: std_logic_vector(3 downto 0) := (others => '0');
 
 begin
 
-refresh : refresh_display
+contador : refresh_display
     port map (
         CLK => CLK,
         RESET => RESET,
