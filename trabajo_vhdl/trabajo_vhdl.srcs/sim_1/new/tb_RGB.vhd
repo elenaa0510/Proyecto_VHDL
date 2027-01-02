@@ -121,6 +121,18 @@ begin
         wait for 1 ns;
         assert (count_out = "1111")
             report "TEST 03: Saturacion superior fallida (desbordo desde 15)"
-            severity failure;        
+            severity failure;    
+-- TEST 04: Pulsacion simultanea de INC y DEC
+-- estando en 15, se activan INC y DEC a la vez
+-- se comprueba que COUNT_OUT se mantiene en 15
+        wait until falling_edge(clk);
+        inc <= '1';
+        dec <= '1';
+        wait until rising_edge(clk);
+        wait for 1 ns;
+
+        assert (count_out = "1111")
+            report "TEST 04: COUNT_OUT cambio con INC='1' y DEC='1' simultaneos"
+            severity failure;         
     end process;
 end Behavioral;
