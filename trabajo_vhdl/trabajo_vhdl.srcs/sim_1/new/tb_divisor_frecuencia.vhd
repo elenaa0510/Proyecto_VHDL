@@ -2,8 +2,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
---he utiliozado como plantilla el ejemplo ffjk de moodle
-
 entity tb_divisor_frecuencia is
 end tb_divisor_frecuencia;
 
@@ -17,13 +15,12 @@ component divisor_de_frecuencia
     );
 end component;
 
-constant clk_period : time := 10 ns; -- reloj de 100MHz
+constant clk_period : time := 10 ns;
 constant delay : time := 1 ns; -- esperar un poco para que las señales puedan actualizarse
 
 --entradas
 signal CLK : std_logic := '0';
 signal RESET : std_logic := '0';
-
 --salidas
 signal CE : std_logic;
 
@@ -49,41 +46,51 @@ begin
  stim_gen: process
  begin
  
-   --comprobacion reset
+--TEST 01: comprobacion reset
+-- se activa reset a nivel bajo y se comprueba que la señal
+-- ce permanece desactivada durante el reset
+     
    RESET <= '0';
    wait for 2*clk_period;
-   wait for delay;
     
   assert CE = '0'
-    report "[ERROR]: CE debe ser 0 en el reset"
+    report "TEST 01: CE debe ser 0 en el reset"
     severity failure;
   
-  --desactivar reset
+-- TEST 02: desactivar reset
+-- se desactiva reset poniendolo a nivel alto para que
+-- el contador empiece a contar
+
   wait until falling_edge(CLK);
   RESET<= '1';
   
-  -- esperar los 6666 flancos de subida
-  --porque divisor - 1 = 6666 en la entity divisor_de_frecuencia
+-- TEST 03: comprobar la division de frecuencia
+-- se esperan los 6666 flancos de subida para comprobar
+-- que ce se activa cuando el contador interno alcanza 6666
+-- 6666 porque divisor - 1 = 6666 declarado en la entidad
+
   for i in 1 to 6666 loop
     wait until rising_edge(CLK);
   end loop;
   
   wait for delay;
   
-  --comprobacion CE activo
   assert CE = '1'
-    report "[ERROR]: CE debe ser 1 despues de 6666 ciclos"
+    report "TEST 03: CE no se ha activado despues de 6666 ciclos"
     severity failure;
     
-  --esperar a otro flanco de subida
+-- TEST 04: comprobacion del reinicio del contador
+-- se espera otro flanco de subida para comprobar que el contador
+-- vuelve a cero y que CE se desactiva
+
   wait until rising_edge(CLK);
   wait for delay;
   
-  --comprobacion CE vuelve a 0
   assert CE = '0'
-    report "[ERROR]: CE debe volver a 0"
+    report "TEST 04: CE no se desactiva despues del reinicio"
     severity failure;
-    
+
+-- FIN DEL TESTBECH
   assert false
     report "[OKEY]: simulacion terminada"
     severity failure;
