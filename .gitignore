@@ -73,6 +73,7 @@
 *.backup.jou
 *.log
 *.str
+*.sim
 #########
 #Reports
 #########
