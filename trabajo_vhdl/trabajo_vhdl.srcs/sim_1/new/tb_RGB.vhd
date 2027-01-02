@@ -71,36 +71,56 @@ begin
     begin    
 -- TEST 01: Comprobacion del reset inicial (activo a nivel bajo)
 -- se mantiene RESET a '0' y se comprueba que COUNT_OUT permanece en 0000
-    reset <= '0';
-    enable <= '0';
-    inc <='0';
-    dec <='0';
-    wait for 1 ns;
-    assert(count_out ="0000")
-        report "TEST 01: COUNT_OUT no permanece a 0000 en el reset inicial"
-        severity failure;
--- TEST 02: Comprobacion con ENABLE = '0'
--- se desactiva el reset y se pulsa INC y DEC con ENABLE desactivado
--- se comprueba que la salida COUNT_OUT permanece sin cambios en 0000
-    wait until falling_edge(clk);
-    reset <= '1';
-    inc   <= '1';
-    wait until rising_edge(clk);
-    wait for 1 ns;
+        reset <= '0';
+        enable <= '0';
+        inc <='0';
+        dec <='0';
+        wait for 1 ns;
+        assert(count_out ="0000")
+            report "TEST 01: COUNT_OUT no permanece a 0000 en el reset inicial"
+            severity failure;
+    -- TEST 02: Comprobacion con ENABLE = '0'
+    -- se desactiva el reset y se pulsa INC y DEC con ENABLE desactivado
+    -- se comprueba que la salida COUNT_OUT permanece sin cambios en 0000
+        wait until falling_edge(clk);
+        reset <= '1';
+        inc   <= '1';
+        wait until rising_edge(clk);
+        wait for 1 ns;
+    
+        assert (count_out = "0000")
+            report "TEST 02: COUNT_OUT cambio con ENABLE = '0' e INC = '1'"
+            severity failure;
+    
+        wait until falling_edge(clk);
+        inc <= '0';
+        dec <= '1';
+        wait until rising_edge(clk);
+        wait for 1 ns;
+    
+        assert (count_out = "0000")
+            report "TEST 02: COUNT_OUT cambio con ENABLE = '0' y DEC = '1'"
+            severity failure;    
+-- TEST 03: Incremento normal de 0 a 15 y saturacion superior
+-- se activa ENABLE e INC y se comprueba cada valor hasta 15
+-- cuando se incrementa estando en 15 se comprueba que no se desborda
+        wait until falling_edge(clk);
+        enable <= '1';
+        inc    <= '1';
+        dec    <= '0';
 
-    assert (count_out = "0000")
-        report "TEST 02: COUNT_OUT cambio con ENABLE = '0' e INC = '1'"
-        severity failure;
+        for i in 1 to 15 loop
+            wait until rising_edge(clk);
+            wait for 1 ns;
+            assert (count_out = std_logic_vector(to_unsigned(i, 4)))
+                report "TEST 03: Fallo al incrementar a " 
+                severity failure;
+        end loop;
 
-    wait until falling_edge(clk);
-    inc <= '0';
-    dec <= '1';
-    wait until rising_edge(clk);
-    wait for 1 ns;
-
-    assert (count_out = "0000")
-        report "TEST 02: COUNT_OUT cambio con ENABLE = '0' y DEC = '1'"
-        severity failure;    
-        
+        wait until rising_edge(clk);
+        wait for 1 ns;
+        assert (count_out = "1111")
+            report "TEST 03: Saturacion superior fallida (desbordo desde 15)"
+            severity failure;        
     end process;
 end Behavioral;
