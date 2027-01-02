@@ -50,69 +50,82 @@ begin
     stim_gen: process
     begin
 
-        -- Comprobacion reset
+-- TEST 01: Comprobacion reset
+-- Se activa RESET a nivel bajo y se comprueba el contador
+-- se inicializa correctamente a cero
+        
         RESET <= '0';
         wait for 2 * clk_period;
         wait for delay;
 
         assert COUNT_OUT = "0000"
-            report "[ERROR]: COUNT_OUT debe ser 0 en reset"
+            report "TEST 01: el contador no se ha inicializado a cero"
             severity failure;
 
-        -- Desactivacion reset
+-- TEST 02: Contador con CE desactivado
+-- se desactiva el reset y se comprueba que el contador permanece
+-- a cero cuando CE está a nivel bajo, aunque haya flancos de reloj
+
         wait until falling_edge(CLK);
         RESET <= '1';
 
-        -- Comprobacion CE a 0
         wait until rising_edge(CLK);
         wait for delay;
 
         assert COUNT_OUT = "0000"
-            report "[ERROR]: COUNT_OUT debe mantenerse en 0 cuando CE es 0"
+            report "TEST 02: el contador ha incrementado con CE desactivado"
             severity failure;
 
-        -- comprobacion de CE a 1
+-- TEST 03: incremento del contador
+-- se activa CE y se comprueba que el contador incrementa una
+-- unidad en cada flanco de subida del reloj
+
         wait until falling_edge(CLK);
         CE <= '1';
 
-        -- Comprobacion del incremento de 0 a 5
         for i in 1 to 5 loop
             wait until rising_edge(CLK);
             wait for delay;
 
             assert COUNT_OUT = std_logic_vector(to_unsigned(i, 4))
-                report "[ERROR]: Valor incorrecto"
+                report "TEST 03: El incremento del contador es incorrecto"
                 severity failure;
         end loop;
 
-        -- Desactivacion de CE
+-- TEST 04: Pausa del contador
+-- se desactiva CE y se comprueba que el contador mantiene
+-- el íltimo valor alcanzado, que lo he definido en 5
+
         wait until falling_edge(CLK);
         CE <= '0';
 
-        -- Comprobacion del contador mantiene valor
         for i in 1 to 2 loop
             wait until rising_edge(CLK);
-            wait for delay;
+         end loop;
 
-            assert COUNT_OUT = "0101"
-                report "[ERROR]: Contador debe mantener su valor cuando CE es 0"
-                severity failure;
-        end loop;
+        wait for delay;
 
-        -- Reactivacion de CE
+        assert COUNT_OUT = "0101"
+            report "TEST 04: El contador no mantiene su valor cuando CE es 0"
+            severity failure;
+       
+-- TEST 05: seguir con la cuenta y y volver al inicio
+-- se vuelve a activar CE y se comprueba que el contador continua
+-- desde 5 hasta 14 y vuelve a cero en el siguiente flanco
+
         wait until falling_edge(CLK);
         CE <= '1';
 
-        -- Comprobacion del incremento a 14 y vuelta a 0
         for i in 6 to 15 loop
             wait until rising_edge(CLK);
             wait for delay;
 
             assert COUNT_OUT = std_logic_vector(to_unsigned(i mod 15, 4))
-                report "[ERROR]: Valor incorrecto y error al reiniciar"
+                report "TEST 05: el contador no se reinicia de manera correcta"
                 severity failure;
         end loop;
 
+-- FIN DEL TESTBENCH
         assert false
             report "[OKEY]: simulacion terminada"
             severity failure;
