@@ -30,7 +30,7 @@ entity tb_RGB is
 --  Port ( );
 end tb_RGB;
 
-architecture Behavioral of tb_RGB is
+architecture Test of tb_RGB is
     constant clk_period : time := 10 ns;
     component RGB is 
         port(
@@ -188,4 +188,4 @@ begin
             severity note;
         wait;       
     end process;
-end Behavioral;
+end Test;

@@ -27,7 +27,7 @@ entity tb_decoder is
 --  Port ( );
 end tb_decoder;
 
-architecture Behavioral of tb_decoder is
+architecture Test of tb_decoder is
     component decoder is
         port(
             code : in std_logic_vector(3 downto 0);
@@ -115,4 +115,4 @@ begin
         report "FIN: Todos los tests de decoder (0-F) pasados correctamente" severity note;
         wait;
     end process;
-end Behavioral;
+end Test;

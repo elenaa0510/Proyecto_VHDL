@@ -27,7 +27,7 @@ entity tb_display7seg is
 --  Port ( );
 end tb_display7seg;
 
-architecture Behavioral of tb_display7seg is
+architecture Test of tb_display7seg is
 constant clk_period : time := 10ns;
 constant t_refresh : time := 1 ms;    
     component display_7seg is
@@ -135,4 +135,4 @@ begin
         report "FIN: Todos los tests de display_7seg pasados correctamente" severity note;
     wait;
 end process;
-end Behavioral;
+end Test;
