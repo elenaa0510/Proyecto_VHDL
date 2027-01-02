@@ -133,6 +133,18 @@ begin
 
         assert (count_out = "1111")
             report "TEST 04: COUNT_OUT cambio con INC='1' y DEC='1' simultaneos"
-            severity failure;         
+            severity failure;  
+-- TEST 05: Comprobacion del reset asincrono
+-- estando en 15, se baja RESET a '0' sin esperar flanco de subida de CLK
+-- se comprueba que COUNT_OUT vuelve inmediatamente a 0000
+        wait until falling_edge(clk);
+        inc   <= '0';
+        dec   <= '0';
+        reset <= '0';
+        wait for 1 ns;
+
+        assert (count_out = "0000")
+            report "TEST 05: El reset NO es asincrono (no volvio a 0000 antes del flanco de reloj)"
+            severity failure;       
     end process;
 end Behavioral;
