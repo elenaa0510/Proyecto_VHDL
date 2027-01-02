@@ -145,6 +145,19 @@ begin
 
         assert (count_out = "0000")
             report "TEST 05: El reset NO es asincrono (no volvio a 0000 antes del flanco de reloj)"
+            severity failure;
+-- TEST 06: Saturacion inferior en 0
+-- se desactiva el reset y se pulsa DEC estando en 0
+-- se comprueba que no desborda a 15
+        wait until falling_edge(clk);
+        reset <= '1';
+        dec   <= '1';
+        inc   <= '0';
+        wait until rising_edge(clk);
+        wait for 1 ns;
+
+        assert (count_out = "0000")
+            report "TEST 06: Saturacion inferior fallida (desbordo desde 0)"
             severity failure;       
     end process;
 end Behavioral;
