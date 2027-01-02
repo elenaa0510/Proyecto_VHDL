@@ -17,7 +17,7 @@ component PWM
 end component;
 
  constant clk_period : time := 10 ns;
- constant delay      : time := 1 ns;
+ constant delay      : time := 1 ns; -- para que las señales se cmabien correctamente
 
 --entradas
 signal CLK     : STD_LOGIC := '0';
@@ -47,53 +47,65 @@ begin
  end process;
 
 stim_gen: process
- begin
+begin
 
-  -- Comprobacion reset
+-- TEST 01: Comprobacion reset
+-- se activa reset a nivel bajo y se comprueba que la salida
+-- PWM_OUT permanece a cero
+
     RESET <= '0';
     DUTY_IN <= "1000";
+
     wait for 2 * clk_period;
     wait for delay;
 
-  assert PWM_OUT = '0'
-    report "[ERROR]: PWM_OUT debe ser 0 en el reset"
-    severity failure;
-
- -- Desactivacion reset
-  wait until falling_edge(CLK);
-  RESET <= '1';
-
- -- Comprobacion con DUTY_IN = 0
-   DUTY_IN <= "0000";
-   wait for delay;
-
-  assert PWM_OUT = '0'
-        report "[ERROR]: PWM_OUT debe ser 0 cuando DUTY_IN es 0"
+    assert PWM_OUT = '0'
+        report "TEST 01: PWM_OUT no permanece a 0 en el reset"
         severity failure;
 
- -- Comprobacion con DUTY_IN = 15
- DUTY_IN <= "1111";
+-- TEST 02: comprobacion con DUTY_IN = 0
+-- se desactiva el reset y se establece DUTY_IN a cero
+-- Se comprueba que la salida PWM_OUT permanece a cero
+-- independiente del valor del contador
 
- -- Esperamos a que el divisor genere CE
- wait for 66670 * clk_period;
+    wait until falling_edge(CLK);
+    RESET <= '1';
+    DUTY_IN <= "0000";
 
- wait for delay;
+    wait for delay;
+    
+    assert PWM_OUT = '0'
+        report "TEST 02: PWM_OUT no permanece en 0 cuando DUTY_IN es 0"
+        severity failure;
 
-  assert PWM_OUT = '1'
-    report "[ERROR]: PWM_OUT debe ser 1 cuando DUTY_IN es 15 y PWM_COUNT es 0"
-    severity failure;
+-- TEST 03: Comprobacion con DUTY_IN = 15
+-- dr establece DUTY_IN a 15 y se espera a que el contador avance
+-- con los pulsos de habilitacion del divisor
+-- se comprueba que PWM_OUT se activa cuando el contador interno del PWM =0
 
-  -- Comprobacion de un valor intermedio
-     DUTY_IN <= "0101";
-     wait for delay;
+    DUTY_IN <= "1111";
 
-  assert PWM_OUT = '1'
-    report "[ERROR]: PWM_OUT debe ser 1cuando PWM_COUNT es 0 y DUTY_IN es 5"
-    severity failure;
+    wait for 66670 * clk_period;
+    wait for delay;
+    
+    assert PWM_OUT = '1'
+        report "TEST 03: PWM_OUT no se activa con DUTY_IN es 15"
+        severity failure;
 
-  assert false
-     report "[OKEY]: simulacion completada"
-     severity failure;
- end process;
+-- TEST 04: Comprobacion con DUTY_IN = 5
+    DUTY_IN <= "0101";
+
+    wait for delay;
+
+    assert PWM_OUT = '1'
+        report "TEST 04: PWM_OUT no se activa con DUTY_IN es 5"
+        severity failure;
+
+-- FIN DEL TESTBENCH
+    assert false
+        report "[OKEY]: simulacion completada"
+        severity failure;
+ 
+    end process;
 
 end test;
