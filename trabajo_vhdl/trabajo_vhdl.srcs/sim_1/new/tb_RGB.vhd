@@ -79,7 +79,28 @@ begin
     assert(count_out ="0000")
         report "TEST 01: COUNT_OUT no permanece a 0000 en el reset inicial"
         severity failure;
-        
+-- TEST 02: Comprobacion con ENABLE = '0'
+-- se desactiva el reset y se pulsa INC y DEC con ENABLE desactivado
+-- se comprueba que la salida COUNT_OUT permanece sin cambios en 0000
+    wait until falling_edge(clk);
+    reset <= '1';
+    inc   <= '1';
+    wait until rising_edge(clk);
+    wait for 1 ns;
+
+    assert (count_out = "0000")
+        report "TEST 02: COUNT_OUT cambio con ENABLE = '0' e INC = '1'"
+        severity failure;
+
+    wait until falling_edge(clk);
+    inc <= '0';
+    dec <= '1';
+    wait until rising_edge(clk);
+    wait for 1 ns;
+
+    assert (count_out = "0000")
+        report "TEST 02: COUNT_OUT cambio con ENABLE = '0' y DEC = '1'"
+        severity failure;    
         
     end process;
 end Behavioral;
