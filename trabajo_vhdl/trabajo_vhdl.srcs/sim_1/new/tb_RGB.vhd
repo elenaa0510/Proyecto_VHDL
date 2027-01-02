@@ -158,6 +158,34 @@ begin
 
         assert (count_out = "0000")
             report "TEST 06: Saturacion inferior fallida (desbordo desde 0)"
-            severity failure;       
+            severity failure;
+-- TEST 07: Se comprueba el funcionamiento normal 
+-- prueba: se incrementa hasta 3 y luego se decrementa paso a paso hasta 0
+        wait until falling_edge(clk);
+        inc <= '1';
+        dec <= '0';
+        for i in 1 to 3 loop
+            wait until rising_edge(clk);
+            wait for 1 ns;
+        end loop;
+
+        assert (count_out = "0011")
+            report "TEST 07: No llego a 3 antes de probar el decremento"
+            severity failure;
+
+        wait until falling_edge(clk);
+        inc <= '0';
+        dec <= '1';
+        for i in 2 downto 0 loop
+            wait until rising_edge(clk);
+            wait for 1 ns;
+            assert (count_out = std_logic_vector(to_unsigned(i, 4)))
+                report "TEST 07: Fallo al decrementar a " 
+                severity failure;
+        end loop;
+
+        report "FIN: Todos los tests (TEST 01 a TEST 07) de RGB pasados correctamente"
+            severity note;
+        wait;       
     end process;
 end Behavioral;
